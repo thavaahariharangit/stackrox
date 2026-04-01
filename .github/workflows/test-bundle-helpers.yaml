@@ -45,13 +45,13 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -78,7 +78,7 @@ jobs:
           git diff --exit-code HEAD
 
       - name: Upload Python bundle artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bundle-python-${{ matrix.related_img_mode }}
           path: /tmp/artifacts/
@@ -100,13 +100,13 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
           ref: ${{ github.event.pull_request.head.sha }}
 
       - name: Set up Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v6
         with:
           go-version-file: go.mod
           cache: false
@@ -121,7 +121,7 @@ jobs:
 
       # Needed since the Go implementation uses yaml-normalizer.py
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -146,7 +146,7 @@ jobs:
           git diff --exit-code HEAD
 
       - name: Upload Go bundle artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: bundle-go-${{ matrix.related_img_mode }}
           path: /tmp/artifacts/
@@ -166,13 +166,13 @@ jobs:
 
     steps:
       - name: Download Python bundle
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: bundle-python-${{ matrix.related_img_mode }}
           path: /tmp/python
 
       - name: Download Go bundle
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: bundle-go-${{ matrix.related_img_mode }}
           path: /tmp/go
