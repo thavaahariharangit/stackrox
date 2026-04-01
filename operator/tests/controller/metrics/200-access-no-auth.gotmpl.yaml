@@ -11,7 +11,7 @@ spec:
   containers:
   - name: run
     # PREFETCH-THIS-IMAGE <-- a CI script looks for this marker
-    image: registry.access.redhat.com/ubi9/ubi-minimal:latest@sha256:0d7cfb0704f6d389942150a01a20cb182dc8ca872004ebf19010e2b622818926
+    image: registry.access.redhat.com/ubi9/ubi-minimal:latest@sha256:83006d535923fcf1345067873524a3980316f51794f01d8655be55d6e9387183
     args:
     - bash
     - "-c"
